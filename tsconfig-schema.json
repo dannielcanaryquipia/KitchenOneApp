@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TypeScript configuration",
+  "type": "object",
+  "properties": {
+    "compilerOptions": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "enum": ["ES3", "ES5", "ES6", "ES2015", "ES2016", "ES2017", "ES2018", "ES2019", "ES2020", "ES2021", "ESNext", "JSON"],
+          "default": "ES3"
+        },
+        "module": {
+          "type": "string",
+          "enum": ["CommonJS", "AMD", "System", "UMD", "ES6", "ES2015", "ES2020", "ESNext", "None"],
+          "default": "CommonJS"
+        },
+        "jsx": {
+          "type": "string",
+          "enum": ["preserve", "react-native", "react-jsx", "react-jsxdev"],
+          "description": "Specify JSX code generation: 'preserve', 'react-native', 'react-jsx', 'react-jsxdev'"
+        },
+        "moduleResolution": {
+          "type": "string",
+          "enum": ["node", "node16", "nodenext", "bundler"],
+          "default": "node"
+        },
+        "lib": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Specify library files to be included in the compilation."
+        },
+        "strict": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable all strict type checking options."
+        },
+        "skipLibCheck": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip type checking of declaration files."
+        },
+        "noEmit": {
+          "type": "boolean",
+          "default": false,
+          "description": "Do not emit outputs."
+        },
+        "resolveJsonModule": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include modules imported with .json extension"
+        },
+        "allowSyntheticDefaultImports": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow default imports from modules with no default export."
+        },
+        "esModuleInterop": {
+          "type": "boolean",
+          "default": false,
+          "description": "Emit __importStar and __importDefault helpers for runtime babel ecosystem compatibility and enable --allowSyntheticDefaultImports for typesystem compatibility."
+        },
+        "forceConsistentCasingInFileNames": {
+          "type": "boolean",
+          "default": false,
+          "description": "Disallow inconsistently-cased references to the same file."
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Type declaration files to be included in compilation."
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "A series of entries which re-map imports to lookup locations relative to the 'baseUrl'."
+        },
+        "baseUrl": {
+          "type": "string",
+          "description": "Base directory to resolve non-absolute module names."
+        }
+      },
+      "additionalProperties": true
+    },
+    "include": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specify the list of patterns to include in the program."
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specify the list of patterns to exclude from the program."
+    },
+    "extends": {
+      "type": "string",
+      "description": "Path to base configuration file to inherit from."
+    }
+  },
+  "additionalProperties": true
+}

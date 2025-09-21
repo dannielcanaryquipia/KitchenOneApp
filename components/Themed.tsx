@@ -1,12 +1,9 @@
 /**
- * Learn more about Light and Dark modes:
- * https://docs.expo.io/guides/color-schemes/
+ * Themed components that work with the new theming system
  */
 
-import { Text as DefaultText, View as DefaultView } from 'react-native';
-
-import Colors from '@/constants/Colors';
-import { useColorScheme } from './useColorScheme';
+import { Text as DefaultText, View as DefaultView, StyleProp, TextStyle, ViewStyle } from 'react-native';
+import { useTheme } from './ThemeWrapper';
 
 type ThemeProps = {
   lightColor?: string;
@@ -16,30 +13,40 @@ type ThemeProps = {
 export type TextProps = ThemeProps & DefaultText['props'];
 export type ViewProps = ThemeProps & DefaultView['props'];
 
-export function useThemeColor(
-  props: { light?: string; dark?: string },
-  colorName: keyof typeof Colors.light & keyof typeof Colors.dark
-) {
-  const theme = useColorScheme() ?? 'light';
-  const colorFromProps = props[theme];
-
-  if (colorFromProps) {
-    return colorFromProps;
-  } else {
-    return Colors[theme][colorName];
-  }
+/**
+ * Hook to get a color from the current theme
+ */
+export function useThemeColor(colorName: keyof ReturnType<typeof useTheme>['theme']) {
+  const { theme } = useTheme();
+  return theme[colorName];
 }
 
-export function Text(props: TextProps) {
-  const { style, lightColor, darkColor, ...otherProps } = props;
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
-
-  return <DefaultText style={[{ color }, style]} {...otherProps} />;
+/**
+ * A text component that automatically uses the theme's text color
+ */
+export function Text({ style, lightColor, darkColor, ...otherProps }: TextProps) {
+  const { theme, isDark } = useTheme();
+  const color = isDark ? darkColor || lightColor || theme.text : lightColor || theme.text;
+  
+  return <DefaultText style={[{ color }, style as StyleProp<TextStyle>]} {...otherProps} />;
 }
 
-export function View(props: ViewProps) {
-  const { style, lightColor, darkColor, ...otherProps } = props;
-  const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, 'background');
+/**
+ * A view component that automatically uses the theme's background color
+ */
+export function View({ style, lightColor, darkColor, ...otherProps }: ViewProps) {
+  const { theme, isDark } = useTheme();
+  const backgroundColor = isDark ? darkColor || lightColor || theme.background : lightColor || theme.background;
+  
+  return <DefaultView style={[{ backgroundColor }, style as StyleProp<ViewStyle>]} {...otherProps} />;
+}
 
-  return <DefaultView style={[{ backgroundColor }, style]} {...otherProps} />;
+/**
+ * A container component that provides a surface color
+ */
+export function Surface({ style, lightColor, darkColor, ...otherProps }: ViewProps) {
+  const { theme, isDark } = useTheme();
+  const backgroundColor = isDark ? darkColor || lightColor || theme.surface : lightColor || theme.surface;
+  
+  return <DefaultView style={[{ backgroundColor }, style as StyleProp<ViewStyle>]} {...otherProps} />;
 }
